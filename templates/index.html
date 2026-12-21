@@ -1,17 +1,18 @@
 {% extends "base.html" %}
 {% block nav %}<a class="btn" href="#carta">Pedir</a>{% endblock %}
 {% block content %}
-<!-- loading screen: logo exploration 13h "In motion" (sliced glitch) -->
+<!-- loading screen: the master logo with a sliced glitch, then it settles into the cut -->
 <div id="splash" class="splash" role="button" tabindex="0" aria-label="Saltar la intro">
-  <svg viewBox="-60 -40 2080 1050" aria-hidden="true">
+  <svg viewBox="121 44 1692 875" aria-hidden="true">
     <defs>
-      {% for y, h in [(-63,176),(107,126),(227,133),(354,129),(477,131),(602,131),(727,126),(847,156)] %}
+      {% for y, h in [(-100,250),(150,120),(270,110),(380,97),(477,123),(600,120),(720,110),(830,170)] %}
       <clipPath id="g{{ loop.index0 }}"><rect x="-400" y="{{ y }}" width="2800" height="{{ h }}"></rect></clipPath>
       {% endfor %}
     </defs>
-    {% for dx in [0,-40,30,-90,60,-20,40,0] %}
-    <g clip-path="url(#g{{ loop.index0 }})"><g class="band{% if loop.index0 == 3 %} red{% endif %}" style="--dx:{{ dx }}px"><use href="#vec"></use></g></g>
+    {% for dx in [0,-16,12,-36,24,-8,16,0] %}
+    <g clip-path="url(#g{{ loop.index0 }})"><g class="band{{ ' red' if loop.index0 >= 4 }}" style="--dx:{{ dx }}px;--rest:{{ 30 if loop.index0 >= 4 else 0 }}px"><use href="#islo"></use></g></g>
     {% endfor %}
+    <g class="ny" transform="translate(-75,0)"><use href="#nyraw"></use></g>
   </svg>
 </div>
 
@@ -19,8 +20,8 @@
   <section class="hero">
     <div class="bg"></div>
     <div class="hero-in">
-      <svg class="hm" viewBox="61 -15 1887 986" role="img" aria-label="ISLO NY Slice"><use href="#mk"></use></svg>
-      <p class="tag">La slice de Nueva York, cortada en Lima</p>
+      <svg class="hm" viewBox="121 44 1692 868" role="img" aria-label="ISLO NY Slice"><use href="#mkh"></use></svg>
+      <p class="tag">La pizza de Nueva York, horneada en Lima</p>
       <a class="go" href="#carta">Pedir ahora</a>
     </div>
   </section>
@@ -37,7 +38,7 @@
             <span class="txt">
               <span class="name">{{ p.name }}</span>
               <span class="desc">{{ p.desc }}</span>
-              <span class="pie">{% if p.pie %}Slice S/ {{ p.slice }} · Pie 18″ S/ {{ p.pie }}{% else %}Slice S/ {{ p.slice }} · solo en molde cuadrado{% endif %}</span>
+              <span class="pie">Pie 18″ · S/ {{ p.pie }}</span>
             </span>
             <span class="plus" aria-hidden="true">+</span>
           </button>
@@ -49,9 +50,7 @@
 
   <section class="visit">
     <div class="wrap">
-      <h2>Pasa por una.</h2>
       <dl>
-        <dt>Dónde</dt><dd>Dirección por confirmar · Lima</dd>
         <dt>Horario</dt><dd>Mar–Dom · 12:00–23:00 · Vie y Sáb hasta las 02:00</dd>
       </dl>
       <p class="foot">@islo.pe · Caliente. No inclinar. · Sitio de demostración</p>

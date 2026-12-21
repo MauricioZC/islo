@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tu pedido · ISLO{% endblock %}
+{% block body_class %}page{% endblock %}
+{% block nav %}<a class="back" href="/">← Inicio</a>{% endblock %}
+{% block content %}
+<main class="narrow">
+  <div id="missing" hidden>
+    <h2>No lo encontramos.</h2>
+    <p>En esta demostración el pedido se guarda solo en el navegador donde lo hiciste. <a href="/#carta">Pedir de nuevo</a></p>
+  </div>
+  <div id="found" hidden>
+    <p class="eyebrow" id="eyebrow"></p>
+    {% with current=0, mode="delivery" %}{% include "_scenes.html" %}{% endwith %}
+    <h2 id="now"></h2>
+    <p class="lead" id="detail"></p>
+    <ol class="steps" id="steps" aria-live="polite"></ol>
+    <ul class="lines" id="lines"></ul>
+    <div class="tot"><span>Total</span><span id="total"></span></div>
+    <p class="hint" id="hint"></p>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="/static/data.js"></script>
+<script src="/static/track.js"></script>
+{% endblock %}

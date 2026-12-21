@@ -13,10 +13,10 @@
   <svg class="s s0" viewBox="0 0 320 180">
     <clipPath id="slot"><rect x="0" y="52" width="320" height="128"/></clipPath>
     <g clip-path="url(#slot)"><g class="ticket">
-      <path d="M110 52h100v108l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#f3e6cc"/>
+      <path d="M110 52h100v108l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#f2eadb"/>
       <path class="ink" d="M126 76h68M126 92h50M126 108h60M126 124h36" stroke="#2a1a0e" stroke-width="5" fill="none" pathLength="1"/>
     </g></g>
-    <rect x="80" y="30" width="160" height="26" rx="6" fill="#cdb38a"/><rect x="98" y="49" width="124" height="5" fill="#141414"/>
+    <rect x="80" y="30" width="160" height="26" rx="6" fill="#cdb38a"/><rect x="98" y="49" width="124" height="5" fill="#161412"/>
     <circle class="blink" cx="222" cy="40" r="4" fill="#c8321e"/>
   </svg>
 
@@ -25,8 +25,8 @@
     <circle class="ring" cx="160" cy="90" r="58" fill="none" stroke="#f6cf6a" stroke-width="3"/>
     <g class="stamp">
       <circle cx="160" cy="90" r="58" fill="#c8321e"/>
-      <circle cx="160" cy="90" r="48" fill="none" stroke="#f3e6cc" stroke-width="2" stroke-dasharray="6 5"/>
-      <path class="tick" d="M134 91l18 18 36-38" fill="none" stroke="#f3e6cc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      <circle cx="160" cy="90" r="48" fill="none" stroke="#f2eadb" stroke-width="2" stroke-dasharray="6 5"/>
+      <path class="tick" d="M134 91l18 18 36-38" fill="none" stroke="#f2eadb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
     </g>
   </svg>
 
@@ -57,7 +57,7 @@
   <!-- 4 Reposando: steam rises -->
   <svg class="s s4" viewBox="0 0 320 180">
     {% for x in [128,160,192] %}
-    <path class="steam" style="--d:{{ loop.index0 * 0.5 }}s" d="M{{ x }} 100c-14-14 14-22 0-38s10-24 2-36" fill="none" stroke="#f3e6cc" stroke-width="6" stroke-linecap="round"/>
+    <path class="steam" style="--d:{{ loop.index0 * 0.5 }}s" d="M{{ x }} 100c-14-14 14-22 0-38s10-24 2-36" fill="none" stroke="#f2eadb" stroke-width="6" stroke-linecap="round"/>
     {% endfor %}
     <rect x="66" y="154" width="188" height="10" rx="5" fill="#6e5638"/>
     <g transform="translate(160 138) scale(1 .32)">{{ pie(0, 0, 78) }}</g>
@@ -67,14 +67,14 @@
   <svg class="s s5 delivery" viewBox="0 0 320 180">
     <path class="city" d="M0 140V92h34v20h26V70h40v70h30V100h44v40h24V82h38v30h30V96h54v44z" fill="#262626"/>
     <path class="road" d="M-40 162h400" stroke="#cdb38a" stroke-width="4" stroke-dasharray="26 18" fill="none"/>
-    <path class="wind" d="M30 84h46M14 106h54M40 128h34" stroke="#f3e6cc" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path class="wind" d="M30 84h46M14 106h54M40 128h34" stroke="#f2eadb" stroke-width="4" stroke-linecap="round" fill="none"/>
     <g class="ride">
       <rect x="96" y="80" width="54" height="40" rx="4" fill="#cdb38a"/><path d="M96 90h54" stroke="#c8321e" stroke-width="6"/>
       <path d="M100 124h70l20-34h14l18 44h-14c-4-22-34-22-40 0h-32c-4-22-32-22-36-10z" fill="#c8321e"/>
-      <circle cx="178" cy="62" r="13" fill="#f3e6cc"/><path d="M172 76l-8 34h26l-2 18" stroke="#f3e6cc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <path d="M176 84l24 10" stroke="#f3e6cc" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="178" cy="62" r="13" fill="#f2eadb"/><path d="M172 76l-8 34h26l-2 18" stroke="#f2eadb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M176 84l24 10" stroke="#f2eadb" stroke-width="8" stroke-linecap="round"/>
       {% for x in [118,206] %}
-      <g class="wheel" style="transform-origin:{{ x }}px 142px"><circle cx="{{ x }}" cy="142" r="17" fill="#141414" stroke="#f3e6cc" stroke-width="5"/><path d="M{{ x - 14 }} 142h28M{{ x }} 128v28" stroke="#a89f90" stroke-width="3"/></g>
+      <g class="wheel" style="transform-origin:{{ x }}px 142px"><circle cx="{{ x }}" cy="142" r="17" fill="#161412" stroke="#f2eadb" stroke-width="5"/><path d="M{{ x - 14 }} 142h28M{{ x }} 128v28" stroke="#a89f90" stroke-width="3"/></g>
       {% endfor %}
     </g>
   </svg>

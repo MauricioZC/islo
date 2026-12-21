@@ -11,26 +11,25 @@ from flask import Flask, abort, jsonify, render_template, request
 
 app = Flask(__name__)
 
-# Flavors and prices come from the website guide. pie=None: sold by the slice only.
+# Flavors and pie prices come from the website guide. Pies only: no slice orders.
 MENU = [
-    {"id": "cheese", "name": "Cheese", "desc": "Tomate, mozzarella, grana y orégano.", "slice": 9, "pie": 58},
-    {"id": "margherita", "name": "Margherita", "desc": "Mozzarella fresca, albahaca, aceite de oliva.", "slice": 11, "pie": 66},
-    {"id": "pepperoni", "name": "Pepperoni", "desc": "Pepperoni en copita sobre mozzarella.", "slice": 11, "pie": 68},
-    {"id": "white", "name": "White", "desc": "Ricotta, mozzarella y ajo. Sin salsa.", "slice": 12, "pie": 72},
-    {"id": "vodka", "name": "Vodka", "desc": "Salsa de tomate y vodka, ají molido.", "slice": 12, "pie": 74},
-    {"id": "grandma", "name": "Grandma", "desc": "Cuadrada, masa fina, tomate encima.", "slice": 12, "pie": None},
-]
+    {"id": "cheese", "name": "Cheese", "desc": "Tomate, mozzarella, grana y orégano.", "pie": 36},
+    {"id": "margherita", "name": "Margherita", "desc": "Mozzarella fresca, albahaca, aceite de oliva.", "pie": 40},
+    {"id": "pepperoni", "name": "Pepperoni", "desc": "Pepperoni en copita sobre mozzarella.", "pie": 42},
+    {"id": "white", "name": "White", "desc": "Ricotta, mozzarella y ajo. Sin salsa.", "pie": 44},
+    {"id": "vodka", "name": "Vodka", "desc": "Salsa de tomate y vodka, ají molido.", "pie": 46},
+    ]
 
 # PLACEHOLDERS (not in the guide): extras and delivery fee.
 EXTRAS = [
-    {"id": "mozza", "name": "Extra mozzarella", "slice": 2, "pie": 10},
-    {"id": "pep", "name": "Pepperoni", "slice": 3, "pie": 12},
-    {"id": "champi", "name": "Champiñones", "slice": 2, "pie": 8},
-    {"id": "aceituna", "name": "Aceitunas", "slice": 2, "pie": 8},
-    {"id": "albahaca", "name": "Albahaca fresca", "slice": 1, "pie": 4},
-    {"id": "miel", "name": "Miel picante", "slice": 1, "pie": 5},
+    {"id": "mozza", "name": "Extra mozzarella", "pie": 5},
+    {"id": "pep", "name": "Pepperoni", "pie": 6},
+    {"id": "champi", "name": "Champiñones", "pie": 4},
+    {"id": "aceituna", "name": "Aceitunas", "pie": 4},
+    {"id": "albahaca", "name": "Albahaca fresca", "pie": 2},
+    {"id": "miel", "name": "Miel picante", "pie": 3},
 ]
-DELIVERY_FEE = 8
+DELIVERY_FEE = 6
 MAX_QTY = 20
 SLOTS = ["Lo antes posible", "13:00", "14:00", "19:00", "20:00", "21:00"]
 PAYMENTS = {"yape": "Yape / Plin", "card": "Tarjeta", "cash": "Al recibir"}
@@ -57,7 +56,7 @@ def price_line(raw):
     pizza = next((p for p in MENU if p["id"] == raw.get("pizza")), None)
     size = raw.get("size")
     qty = raw.get("qty")
-    if not pizza or size not in ("slice", "pie") or pizza[size] is None:
+    if not pizza or size != "pie":
         raise ValueError("Ese producto no está en la carta.")
     if not isinstance(qty, int) or not 1 <= qty <= MAX_QTY:
         raise ValueError("Cantidad no válida.")
@@ -66,7 +65,7 @@ def price_line(raw):
     unit = pizza[size] + sum(e[size] for e in extras)
     return {
         "name": pizza["name"],
-        "size": "Slice" if size == "slice" else "Pie 18″",
+        "size": "Pie 18″",
         "extras": [e["name"] for e in extras],
         "note": str(raw.get("note") or "")[:140],
         "qty": qty,

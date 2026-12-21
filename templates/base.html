@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141414">
   <title>{% block title %}ISLO NY Slice{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -12,7 +13,7 @@
 {% include "_logo.html" %}
 <header class="top">
   <a href="{{ url_for('home') }}" aria-label="Inicio">
-    <svg class="logo" viewBox="61 -15 1887 986" role="img" aria-label="ISLO NY Slice"><use href="#mk"></use></svg>
+    <svg class="logo" viewBox="121 44 826 868" role="img" aria-label="ISLO NY Slice"><use href="#mki"></use></svg>
   </a>
   {% block nav %}{% endblock %}
 </header>

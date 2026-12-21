@@ -55,8 +55,8 @@ const $ = (id) => document.getElementById(id);
     $("c-desc").textContent = pizza.desc;
     const sizes = $("c-sizes");
     sizes.querySelectorAll("label").forEach((n) => n.remove());
-    sizes.append(option("radio", "size", "slice", "Slice", `S/ ${pizza.slice}`, true));
-    if (pizza.pie) sizes.append(option("radio", "size", "pie", "Pie entero 18″ (8 slices)", `S/ ${pizza.pie}`, false));
+    sizes.append(option("radio", "size", "pie", "Pie entero 18″", `S/ ${pizza.pie}`, true));
+    sizes.hidden = true; // pies only: nothing to choose
     $("c-extras").querySelectorAll("label").forEach((n) => n.remove());
     extraOptions();
     refresh();
@@ -94,7 +94,7 @@ const $ = (id) => document.getElementById(id);
     const items = Cart.get();
     items.push({
       pizza: pizza.id, name: pizza.name, size: size(),
-      sizeLabel: size() === "pie" ? "Pie 18″" : "Slice",
+      sizeLabel: "Pie 18″",
       extras: picked.map((e) => e.id), extraNames: picked.map((e) => e.name),
       note: $("c-note").value.trim(), qty, unit: unit(),
     });
