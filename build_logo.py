@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ASSETS = HERE.parent / "assets"
+ASSETS = HERE / "assets"
 CREAM, RED, BLACK = "#f3e6cc", "#c8321e", "#141414"  # the website's own logo colours (cream top, red bottom)
 
 src = (ASSETS / "islo-logo.svg").read_text(encoding="utf-8")

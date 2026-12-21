@@ -10,7 +10,7 @@ from pathlib import Path
 import app as shop
 
 HERE = Path(__file__).parent
-OUT = HERE.parent / "site"
+OUT = HERE / "site"
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(HERE / "static", OUT / "static")

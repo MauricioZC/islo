@@ -1,9 +1,9 @@
-"""Local preview of ../site that mimics Netlify's _redirects. python serve_site.py -> http://127.0.0.1:5002"""
+"""Local preview of site/ that mimics Netlify's _redirects. python serve_site.py -> http://127.0.0.1:5002"""
 import http.server
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent / "site"
+ROOT = Path(__file__).parent / "site"
 PRETTY = {"/checkout": "/checkout.html", "/pedido": "/pedido.html"}
 
 
