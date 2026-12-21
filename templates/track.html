@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Tu pedido · ISLO{% endblock %}
+{% block body_class %}page{% endblock %}
+{% block nav %}<a class="back" href="{{ url_for('home') }}">← Inicio</a>{% endblock %}
+{% block content %}
+<main class="narrow">
+  {% if not order %}
+    <h2>No lo encontramos.</h2>
+    <p>Los pedidos de esta demostración se borran al reiniciar. <a href="{{ url_for('home') }}#carta">Pedir de nuevo</a></p>
+  {% else %}
+    <p class="eyebrow">Pedido {{ order.code }} · {{ order.slot }}</p>
+    {% with current=status.current, mode=order.mode %}{% include "_scenes.html" %}{% endwith %}
+    <h2 id="now">{{ status.steps[status.current].title }}</h2>
+    <p class="lead" id="detail">{{ status.steps[status.current].detail }}</p>
+    <ol class="steps" id="steps" data-code="{{ order.code }}" aria-live="polite">
+      {% for s in status.steps %}
+      <li class="{% if loop.index0 < status.current %}done{% elif loop.index0 == status.current %}now{% endif %}">{{ s.title }}</li>
+      {% endfor %}
+    </ol>
+    <ul class="lines">
+      {% for l in order.lines %}
+      <li><span>{{ l.qty }}× {{ l.name }} <small>{{ l.size }}{% if l.extras %} · {{ l.extras|join(', ') }}{% endif %}{% if l.note %} · “{{ l.note }}”{% endif %}</small></span><span>S/ {{ l.total }}</span></li>
+      {% endfor %}
+      {% if order.fee %}<li><span>Delivery</span><span>S/ {{ order.fee }}</span></li>{% endif %}
+    </ul>
+    <div class="tot"><span>Total</span><span>S/ {{ order.total }}</span></div>
+    <p class="hint">{{ order.name }} · {{ order.pay }}{% if order.address %} · {{ order.address }}{% endif %}</p>
+  {% endif %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='track.js') }}"></script>{% endblock %}

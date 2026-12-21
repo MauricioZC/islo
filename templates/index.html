@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block nav %}<a class="btn" href="#carta">Pedir</a>{% endblock %}
+{% block content %}
+<!-- loading screen: logo exploration 13h "In motion" (sliced glitch) -->
+<div id="splash" class="splash" role="button" tabindex="0" aria-label="Saltar la intro">
+  <svg viewBox="-60 -40 2080 1050" aria-hidden="true">
+    <defs>
+      {% for y, h in [(-63,176),(107,126),(227,133),(354,129),(477,131),(602,131),(727,126),(847,156)] %}
+      <clipPath id="g{{ loop.index0 }}"><rect x="-400" y="{{ y }}" width="2800" height="{{ h }}"></rect></clipPath>
+      {% endfor %}
+    </defs>
+    {% for dx in [0,-40,30,-90,60,-20,40,0] %}
+    <g clip-path="url(#g{{ loop.index0 }})"><g class="band{% if loop.index0 == 3 %} red{% endif %}" style="--dx:{{ dx }}px"><use href="#vec"></use></g></g>
+    {% endfor %}
+  </svg>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="bg"></div>
+    <div class="hero-in">
+      <svg class="hm" viewBox="61 -15 1887 986" role="img" aria-label="ISLO NY Slice"><use href="#mk"></use></svg>
+      <p class="tag">La slice de Nueva York, cortada en Lima</p>
+      <a class="go" href="#carta">Pedir ahora</a>
+    </div>
+  </section>
+
+  <section class="order" id="carta">
+    <div class="wrap">
+      <p class="eyebrow">La carta · S/</p>
+      <h2>Elige y pide.</h2>
+      <p class="lead">Toca una pizza, ármala a tu gusto y te la tenemos lista.</p>
+      <ul class="list">
+        {% for p in menu %}
+        <li>
+          <button type="button" class="it" data-id="{{ p.id }}">
+            <span class="txt">
+              <span class="name">{{ p.name }}</span>
+              <span class="desc">{{ p.desc }}</span>
+              <span class="pie">{% if p.pie %}Slice S/ {{ p.slice }} · Pie 18″ S/ {{ p.pie }}{% else %}Slice S/ {{ p.slice }} · solo en molde cuadrado{% endif %}</span>
+            </span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit">
+    <div class="wrap">
+      <h2>Pasa por una.</h2>
+      <dl>
+        <dt>Dónde</dt><dd>Dirección por confirmar · Lima</dd>
+        <dt>Horario</dt><dd>Mar–Dom · 12:00–23:00 · Vie y Sáb hasta las 02:00</dd>
+      </dl>
+      <p class="foot">@islo.pe · Caliente. No inclinar. · Sitio de demostración</p>
+    </div>
+  </section>
+</main>
+
+<!-- customize panel -->
+<dialog id="custom" class="sheet" aria-labelledby="c-name">
+  <form method="dialog" id="c-form">
+    <button class="x" value="cancel" aria-label="Cerrar" type="button" id="c-close">×</button>
+    <h3 id="c-name"></h3>
+    <p id="c-desc"></p>
+    <fieldset id="c-sizes"><legend>Tamaño</legend></fieldset>
+    <fieldset id="c-extras"><legend>Extras</legend></fieldset>
+    <label class="field">Nota para la cocina
+      <input id="c-note" maxlength="140" placeholder="Ej. bien doradita" autocomplete="off">
+    </label>
+    <div class="sheet-foot">
+      <div class="qty">
+        <button type="button" id="c-less" aria-label="Menos">−</button>
+        <output id="c-qty">1</output>
+        <button type="button" id="c-more" aria-label="Más">+</button>
+      </div>
+      <button type="submit" class="go" id="c-add">Agregar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- cart panel -->
+<dialog id="cart" class="sheet" aria-labelledby="k-title">
+  <button class="x" type="button" id="k-close" aria-label="Cerrar">×</button>
+  <h3 id="k-title">Tu pedido</h3>
+  <ul id="k-lines" class="lines"></ul>
+  <div class="tot"><span>Total</span><span id="k-total"></span></div>
+  <a class="go" href="{{ url_for('checkout') }}">Ir a pagar</a>
+</dialog>
+
+<button type="button" id="bar" class="bar" hidden>
+  <span id="bar-count"></span><span>Ver pedido</span><span id="bar-total"></span>
+</button>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='cart.js') }}"></script>
+<script src="{{ url_for('static', filename='menu.js') }}"></script>
+{% endblock %}

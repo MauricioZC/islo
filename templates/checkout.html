@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Pagar · ISLO{% endblock %}
+{% block body_class %}page{% endblock %}
+{% block nav %}<a class="back" href="{{ url_for('home') }}#carta">← Carta</a>{% endblock %}
+{% block content %}
+<main class="narrow">
+  <h2>Ya casi.</h2>
+  <p id="empty" hidden>Tu pedido está vacío. <a href="{{ url_for('home') }}#carta">Ver la carta</a></p>
+  <form id="pay-form" data-fee="{{ fee }}">
+    <fieldset class="seg"><legend>Entrega</legend>
+      <label><input type="radio" name="mode" value="pickup" checked><span>Recojo</span></label>
+      <label><input type="radio" name="mode" value="delivery"><span>Delivery · S/ {{ fee }}</span></label>
+    </fieldset>
+    <label class="field" id="addr" hidden>Dirección
+      <input name="address" autocomplete="street-address" maxlength="160">
+    </label>
+    <label class="field">Hora
+      <select name="slot">{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select>
+    </label>
+    <label class="field">Nombre
+      <input name="name" autocomplete="name" maxlength="60" required>
+    </label>
+    <label class="field">Celular
+      <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9 dígitos" required>
+    </label>
+    <fieldset class="seg"><legend>Pago</legend>
+      {% for k, v in payments.items() %}
+      <label><input type="radio" name="pay" value="{{ k }}" {% if loop.first %}checked{% endif %}><span>{{ v }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <p class="hint">Demostración: no se cobra nada y no pedimos datos de tarjeta.</p>
+    <ul id="lines" class="lines"></ul>
+    <div class="tot"><span>Total</span><span id="total"></span></div>
+    <p id="error" class="error" role="alert"></p>
+    <button class="go" id="send">Confirmar pedido</button>
+  </form>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='cart.js') }}"></script>
+<script src="{{ url_for('static', filename='checkout.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,92 @@
+<!-- One animated scene per tracker stage; track.js picks it with data-scene. -->
+<div class="scene" id="scene" data-scene="{{ current }}" data-mode="{{ mode }}" aria-hidden="true">
+  {% macro pie(cx, cy, r) %}
+    <circle cx="{{ cx }}" cy="{{ cy }}" r="{{ r }}" fill="#d99a4e"/>
+    <circle cx="{{ cx }}" cy="{{ cy }}" r="{{ r * 0.84 }}" fill="#c8321e"/>
+    <circle cx="{{ cx }}" cy="{{ cy }}" r="{{ r * 0.76 }}" fill="#f6cf6a"/>
+    {% for dx, dy in [(-0.42,-0.2),(0.1,-0.48),(0.44,-0.05),(0.22,0.42),(-0.3,0.36),(-0.02,0)] %}
+    <circle cx="{{ cx + dx * r }}" cy="{{ cy + dy * r }}" r="{{ r * 0.12 }}" fill="#a8281a"/>
+    {% endfor %}
+  {% endmacro %}
+
+  <!-- 0 Registrado: the ticket prints -->
+  <svg class="s s0" viewBox="0 0 320 180">
+    <clipPath id="slot"><rect x="0" y="52" width="320" height="128"/></clipPath>
+    <g clip-path="url(#slot)"><g class="ticket">
+      <path d="M110 52h100v108l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#f3e6cc"/>
+      <path class="ink" d="M126 76h68M126 92h50M126 108h60M126 124h36" stroke="#2a1a0e" stroke-width="5" fill="none" pathLength="1"/>
+    </g></g>
+    <rect x="80" y="30" width="160" height="26" rx="6" fill="#cdb38a"/><rect x="98" y="49" width="124" height="5" fill="#141414"/>
+    <circle class="blink" cx="222" cy="40" r="4" fill="#c8321e"/>
+  </svg>
+
+  <!-- 1 Aprobado: stamp -->
+  <svg class="s s1" viewBox="0 0 320 180">
+    <circle class="ring" cx="160" cy="90" r="58" fill="none" stroke="#f6cf6a" stroke-width="3"/>
+    <g class="stamp">
+      <circle cx="160" cy="90" r="58" fill="#c8321e"/>
+      <circle cx="160" cy="90" r="48" fill="none" stroke="#f3e6cc" stroke-width="2" stroke-dasharray="6 5"/>
+      <path class="tick" d="M134 91l18 18 36-38" fill="none" stroke="#f3e6cc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+    </g>
+  </svg>
+
+  <!-- 2 Preparando: dough spins in the air while toppings drop -->
+  <svg class="s s2" viewBox="0 0 320 180">
+    <ellipse class="shadow" cx="160" cy="166" rx="62" ry="7" fill="#000" opacity=".5"/>
+    <g class="toss"><g class="spin">
+      <circle cx="160" cy="98" r="52" fill="#ecd9ae"/><circle cx="160" cy="98" r="42" fill="#f6e7c4"/>
+      <circle cx="142" cy="84" r="5" fill="#fffaf0"/><circle cx="178" cy="110" r="4" fill="#fffaf0"/><circle cx="150" cy="120" r="3" fill="#d9bd86"/>
+    </g></g>
+    <circle class="drop" style="--d:0s" cx="112" cy="20" r="8" fill="#c8321e"/>
+    <ellipse class="drop" style="--d:.5s" cx="210" cy="22" rx="9" ry="5" fill="#4f7d3a"/>
+    <circle class="drop" style="--d:1s" cx="160" cy="14" r="6" fill="#fffaf0"/>
+  </svg>
+
+  <!-- 3 En el horno: flames and a turning pie -->
+  <svg class="s s3" viewBox="0 0 320 180">
+    <path d="M55 172V96C55 40 100 10 160 10s105 30 105 86v76z" fill="#6e5638"/>
+    <path d="M78 150V100c0-42 34-66 82-66s82 24 82 66v50z" fill="#1b0d06"/>
+    <ellipse class="glow" cx="160" cy="138" rx="78" ry="30" fill="#c8321e"/>
+    {% for x in [98,124,160,196,222] %}
+    <path class="flame" style="--d:{{ loop.index0 * 0.13 }}s" d="M{{ x }} 146c-13-4-14-20-4-32 0 9 5 11 7 12-3-16 4-28 10-34-2 18 14 26 9 42-3 10-12 14-22 12z" fill="#f6a93b"/>
+    {% endfor %}
+    <g transform="translate(160 138) scale(1 .34)"><g class="turn">{{ pie(0, 0, 58) }}</g></g>
+    <rect x="55" y="150" width="210" height="14" fill="#cdb38a"/>
+  </svg>
+
+  <!-- 4 Reposando: steam rises -->
+  <svg class="s s4" viewBox="0 0 320 180">
+    {% for x in [128,160,192] %}
+    <path class="steam" style="--d:{{ loop.index0 * 0.5 }}s" d="M{{ x }} 100c-14-14 14-22 0-38s10-24 2-36" fill="none" stroke="#f3e6cc" stroke-width="6" stroke-linecap="round"/>
+    {% endfor %}
+    <rect x="66" y="154" width="188" height="10" rx="5" fill="#6e5638"/>
+    <g transform="translate(160 138) scale(1 .32)">{{ pie(0, 0, 78) }}</g>
+  </svg>
+
+  <!-- 5 En camino: scooter -->
+  <svg class="s s5 delivery" viewBox="0 0 320 180">
+    <path class="city" d="M0 140V92h34v20h26V70h40v70h30V100h44v40h24V82h38v30h30V96h54v44z" fill="#262626"/>
+    <path class="road" d="M-40 162h400" stroke="#cdb38a" stroke-width="4" stroke-dasharray="26 18" fill="none"/>
+    <path class="wind" d="M30 84h46M14 106h54M40 128h34" stroke="#f3e6cc" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <g class="ride">
+      <rect x="96" y="80" width="54" height="40" rx="4" fill="#cdb38a"/><path d="M96 90h54" stroke="#c8321e" stroke-width="6"/>
+      <path d="M100 124h70l20-34h14l18 44h-14c-4-22-34-22-40 0h-32c-4-22-32-22-36-10z" fill="#c8321e"/>
+      <circle cx="178" cy="62" r="13" fill="#f3e6cc"/><path d="M172 76l-8 34h26l-2 18" stroke="#f3e6cc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M176 84l24 10" stroke="#f3e6cc" stroke-width="8" stroke-linecap="round"/>
+      {% for x in [118,206] %}
+      <g class="wheel" style="transform-origin:{{ x }}px 142px"><circle cx="{{ x }}" cy="142" r="17" fill="#141414" stroke="#f3e6cc" stroke-width="5"/><path d="M{{ x - 14 }} 142h28M{{ x }} 128v28" stroke="#a89f90" stroke-width="3"/></g>
+      {% endfor %}
+    </g>
+  </svg>
+
+  <!-- 5 Listo para recoger: the box opens, bell rings -->
+  <svg class="s s5 pickup" viewBox="0 0 320 180">
+    <g class="rays" stroke="#f6cf6a" stroke-width="4" stroke-linecap="round">
+      <path d="M160 34V12M104 52L90 36M216 52l14-16M78 92H56M242 92h22"/>
+    </g>
+    <path class="lid" d="M82 116L96 62h128l14 54z" fill="#b8996c"/>
+    <g transform="translate(160 122) scale(1 .3)">{{ pie(0, 0, 70) }}</g>
+    <path d="M76 122h168l-10 40H86z" fill="#cdb38a"/><path d="M86 142h148" stroke="#c8321e" stroke-width="8"/>
+    <g class="bell"><path d="M270 60c-14 0-18 12-18 26l-6 10h48l-6-10c0-14-4-26-18-26z" fill="#f6cf6a"/><circle cx="270" cy="101" r="5" fill="#f6cf6a"/></g>
+  </svg>
+</div>
